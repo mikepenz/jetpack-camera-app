@@ -259,7 +259,7 @@ fun ExpandedQuickSettingsUiPreview() {
                 ),
                 hdrUiState = HdrUiState.Unavailable,
                 streamConfigUiState = StreamConfigUiState.Available(
-                    selectedStreamConfig = StreamConfig.MULTI_STREAM,
+                    selectedStreamConfig = StreamConfig.SINGLE_STREAM,
                     availableStreamConfigs = listOf(
                         SingleSelectableUiState.SelectableUi(StreamConfig.SINGLE_STREAM),
                         SingleSelectableUiState.SelectableUi(StreamConfig.MULTI_STREAM)
@@ -330,7 +330,7 @@ fun ExpandedQuickSettingsUiPreview_WithHdr() {
                     selectedImageFormat = ImageOutputFormat.JPEG_ULTRA_HDR
                 ),
                 streamConfigUiState = StreamConfigUiState.Available(
-                    selectedStreamConfig = StreamConfig.MULTI_STREAM,
+                    selectedStreamConfig = StreamConfig.SINGLE_STREAM,
                     availableStreamConfigs = listOf(
                         SingleSelectableUiState.SelectableUi(StreamConfig.SINGLE_STREAM),
                         SingleSelectableUiState.SelectableUi(StreamConfig.MULTI_STREAM)

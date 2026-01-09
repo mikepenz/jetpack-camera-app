@@ -76,7 +76,7 @@ class LocalSettingsRepository @Inject constructor(
                 streamConfig = when (it.streamConfigStatus) {
                     StreamConfigProto.STREAM_CONFIG_SINGLE_STREAM -> StreamConfig.SINGLE_STREAM
                     StreamConfigProto.STREAM_CONFIG_MULTI_STREAM -> StreamConfig.MULTI_STREAM
-                    else -> StreamConfig.MULTI_STREAM
+                    else -> StreamConfig.SINGLE_STREAM
                 },
                 lowLightBoostPriority = fromProto(it.lowLightBoostPriority),
                 dynamicRange = DynamicRange.fromProto(it.dynamicRangeStatus),
