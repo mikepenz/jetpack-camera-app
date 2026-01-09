@@ -222,7 +222,7 @@ fun ExpandedQuickSettingsUiPreview() {
         QuickSettingsBottomSheet(
             quickSettingsUiState = QuickSettingsUiState.Available(
                 aspectRatioUiState = AspectRatioUiState.Available(
-                    selectedAspectRatio = AspectRatio.NINE_SIXTEEN,
+                    selectedAspectRatio = AspectRatio.THREE_FOUR,
                     availableAspectRatios = listOf(
                         SingleSelectableUiState.SelectableUi(AspectRatio.NINE_SIXTEEN),
                         SingleSelectableUiState.SelectableUi(AspectRatio.THREE_FOUR),

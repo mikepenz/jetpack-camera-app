@@ -49,6 +49,8 @@ import androidx.camera.core.UseCaseGroup
 import androidx.camera.core.ViewPort
 import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionSelector.PREFER_HIGHER_RESOLUTION_OVER_CAPTURE_RATE
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.video.ExperimentalPersistentRecording
 import androidx.camera.video.FallbackStrategy
 import androidx.camera.video.FileDescriptorOutputOptions
@@ -749,6 +751,10 @@ private fun createPreviewUseCase(
         captureResults = captureResults
     )
 
+    // setting a target frame rate here, results in devices no longer able to capture in 4k (e.g. S24 Ultra)
+    // This happens only if `PREFER_HIGHER_RESOLUTION_OVER_CAPTURE_RATE` is used for the `ResolutionStrategy`, using `FALLBACK_RULE_NONE` would succeed in 4k captures
+    setTargetFrameRate(Range(30, 60))
+
     // set preview stabilization
     when (stabilizationMode) {
         StabilizationMode.ON -> setPreviewStabilizationEnabled(true)
@@ -789,23 +795,21 @@ private fun getResolutionSelector(
     sensorLandscapeRatio: Float,
     aspectRatio: AspectRatio
 ): ResolutionSelector {
-    val aspectRatioStrategy = when (aspectRatio) {
-        AspectRatio.THREE_FOUR -> AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY
-        AspectRatio.NINE_SIXTEEN -> AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY
-        else -> {
-            // Choose the resolution selector strategy which maximizes FOV by being closest
-            // to the sensor aspect ratio
-            if (
-                abs(sensorLandscapeRatio - AspectRatio.NINE_SIXTEEN.toLandscapeFloat()) <
-                abs(sensorLandscapeRatio - AspectRatio.THREE_FOUR.toLandscapeFloat())
-            ) {
-                AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY
-            } else {
-                AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY
-            }
-        }
-    }
-    return ResolutionSelector.Builder().setAspectRatioStrategy(aspectRatioStrategy).build()
+    return ResolutionSelector.Builder()
+        .setAspectRatioStrategy(
+            AspectRatioStrategy(
+                androidx.camera.core.AspectRatio.RATIO_4_3,
+                AspectRatioStrategy.FALLBACK_RULE_AUTO
+            )
+        )
+        .setAllowedResolutionMode(PREFER_HIGHER_RESOLUTION_OVER_CAPTURE_RATE)
+        .setResolutionStrategy(
+            ResolutionStrategy(
+                Size(4000, 3000),
+                ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER
+            )
+        )
+        .build()
 }
 
 context(CameraSessionContext)
